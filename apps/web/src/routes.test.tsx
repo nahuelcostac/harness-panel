@@ -230,39 +230,45 @@ test("has no axe violations in the shell and playground", async () => {
   expect(feedbackResults.violations).toEqual([]);
 });
 
-test("defines both system themes and uses tokens on the shell surfaces", () => {
+test("defines the dark instrument theme and uses tokens on the shell surfaces", () => {
   const styles = readFileSync(join(import.meta.dirname, "styles.css"), "utf8");
   const element = document.createElement("style");
-  // Tailwind resolves this import at build time.
-  element.textContent = styles.replace('@import "tailwindcss";', "");
+  // Tailwind and the font packages are resolved at build time.
+  element.textContent = styles.replace(/@import "[^"]+";/g, "");
   document.head.append(element);
 
   try {
     const sheet = element.sheet;
     if (!sheet) throw new Error("Missing app stylesheet");
     const computed = getComputedStyle(document.documentElement);
-    expect(computed.getPropertyValue("--canvas")).toBe("#f4f7f6");
-    expect(computed.getPropertyValue("--font-ui")).toContain("system-ui");
+    expect(computed.getPropertyValue("color-scheme")).toBe("dark");
+    expect(computed.getPropertyValue("--carbon")).toBe("#0e1011");
+    expect(computed.getPropertyValue("--signal")).toBe("#ffb000");
+    expect(computed.getPropertyValue("--canvas")).toBe("var(--carbon)");
+    expect(computed.getPropertyValue("--font-ui")).toContain("Hanken Grotesk");
+    expect(computed.getPropertyValue("--font-label")).toContain("Martian Mono");
     expect(computed.getPropertyValue("--space")).toBe("0.25rem");
 
     const rules = Array.from(sheet.cssRules);
-    const dark = rules.find(
-      (rule): rule is CSSMediaRule =>
-        rule instanceof CSSMediaRule &&
-        rule.conditionText === "(prefers-color-scheme: dark)",
-    );
-    const darkTokens = dark?.cssRules[0] as CSSStyleRule | undefined;
-    expect(darkTokens?.style.getPropertyValue("color-scheme")).toBe("dark");
-    expect(darkTokens?.style.getPropertyValue("--canvas")).toBe("#131d1a");
+    // Dark only: no light/dark switch driven by the system preference.
     expect(
-      rules
-        .find(
-          (rule): rule is CSSStyleRule =>
-            rule instanceof CSSStyleRule &&
-            rule.selectorText === ".app-sidebar",
-        )
-        ?.style.getPropertyValue("background"),
-    ).toBe("var(--surface)");
+      rules.some(
+        (rule) =>
+          rule instanceof CSSMediaRule &&
+          rule.conditionText.includes("prefers-color-scheme"),
+      ),
+    ).toBe(false);
+    const shellRule = (selector: string) =>
+      rules.find(
+        (rule): rule is CSSStyleRule =>
+          rule instanceof CSSStyleRule && rule.selectorText === selector,
+      );
+    expect(
+      shellRule(".app-sidebar")?.style.getPropertyValue("background"),
+    ).toBe("var(--canvas)");
+    expect(shellRule(".card")?.style.getPropertyValue("background")).toBe(
+      "var(--surface)",
+    );
   } finally {
     element.remove();
   }
