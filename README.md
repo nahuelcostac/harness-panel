@@ -2,45 +2,57 @@
 
 [![CI](https://github.com/nahuelcostac/agent-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/nahuelcostac/agent-hub/actions/workflows/ci.yml)
 
-Panel de control local y visual para gestionar **skills** y **servidores MCP** de tus herramientas de programación con IA (**Claude Code** y **Codex** en el MVP; más herramientas en el futuro) sin editar ficheros JSON o TOML a mano.
+A local, visual control panel for managing the **skills** and **MCP servers** of your AI coding tools (**Claude Code** and **Codex** in the MVP; more tools later) without editing JSON or TOML files by hand.
 
-> **MVP (0.x):** funcional en macOS y Linux para el ámbito de usuario de Claude Code y Codex. La interfaz está en inglés.
+> **MVP (0.x):** works on macOS and Linux for the user scope of Claude Code and Codex.
 
-![Panel principal de Agent Hub](docs/images/dashboard.png)
+![Agent Hub skills catalog, with the state of each skill in Claude Code and Codex](docs/images/cover.jpg)
 
-## Qué hace Agent Hub
+## What Agent Hub does
 
-- **Panel unificado:** detecta qué harnesses tienes instalados, su versión, dónde guardan su configuración y cuántas skills y servidores MCP tiene cada uno.
-- **Gestión de skills:** explora todas tus skills (gestionadas y externas), instala nuevas desde GitHub o una carpeta local (modo copia o enlace simbólico) y actívalas o desactívalas por herramienta usando sus mecanismos nativos.
-- **Gestión de servidores MCP:** lista, importa, crea, edita y activa/desactiva servidores `stdio` y `http` en ambos harnesses desde un único formulario, con manejo seguro de secretos.
-- **Revisión antes de escribir:** cada acción genera un plan con el diff exacto de cada fichero afectado (con secretos enmascarados). Nada se modifica hasta que pulsas **`Apply`**.
-- **Copias de seguridad automáticas:** antes de aplicar cualquier cambio se guarda un snapshot en local que puedes inspeccionar y restaurar con un clic.
-- **Edición respetuosa:** preserva comentarios TOML, claves desconocidas, orden e indentación, y nunca toca credenciales, sesiones ni historiales.
+- **Unified dashboard:** detects which harnesses you have installed, their version, where they keep their configuration and how many skills and MCP servers each one has.
+- **Skill management:** browse all your skills (managed and external), install new ones from GitHub or a local folder (copy or symlink mode) and enable or disable them per tool using each tool's native mechanisms.
+- **MCP server management:** list, import, create, edit and enable/disable `stdio` and `http` servers in both harnesses from a single form, with safe handling of secrets.
+- **Review before writing:** every action produces a plan with the exact diff of each affected file (secrets masked). Nothing is changed until you press **`Apply`**.
+- **Automatic backups:** before any change is applied, a local snapshot is saved that you can inspect and restore with one click.
+- **Careful editing:** keeps TOML comments, unknown keys, order and indentation, and never touches credentials, sessions or histories.
 
-## Requisitos
+## Screenshots
 
-- **Node.js ≥ 22** (macOS o Linux).
-- **Git** (opcional; necesario para instalar skills desde repositorios de GitHub).
+| Dashboard | Skills |
+|---|---|
+| ![Dashboard with the detected harnesses and their counters](docs/images/dashboard.png) | ![Skills catalog with activation per harness](docs/images/skills-catalog.png) |
+| **Skill detail** | **Installing skills** |
+| ![Skill detail: state per harness, source and files](docs/images/skill-detail.png) | ![Skill install wizard, Inspect step](docs/images/skill-install.png) |
+| **MCP servers** | **Adding an MCP server** |
+| ![Managed and external MCP servers](docs/images/mcp-servers.png) | ![Form for adding an MCP server](docs/images/mcp-form.png) |
+| **Reviewing changes** | **Changes & backups** |
+| ![Review changes dialog with a unified diff](docs/images/change-review.png) | ![Changes and backups with restore](docs/images/changes-backups.png) |
 
-## Instalación y primer uso
+## Requirements
 
-### A partir de la versión `0.1.0` (npx)
+- **Node.js ≥ 22** (macOS or Linux).
+- **Git** (optional; needed to install skills from GitHub repositories).
 
-Una vez publicada la versión `0.1.0` en npm (seguimiento en [#44](https://github.com/nahuelcostac/agent-hub/issues/44)), podrás arrancar Agent Hub directamente sin instalar nada globalmente:
+## Installation and first run
+
+### From version `0.1.0` (npx)
+
+Once version `0.1.0` is published on npm (tracked in [#44](https://github.com/nahuelcostac/agent-hub/issues/44)), you will be able to start Agent Hub directly, without installing anything globally:
 
 ```bash
 npx harness-panel
 ```
 
-Para probarlo sin tocar tu configuración real, arranca en **modo sandbox** apuntando a una carpeta temporal:
+To try it without touching your real configuration, start it in **sandbox mode** pointing at a temporary folder:
 
 ```bash
 npx harness-panel --home /tmp/agent-hub-sandbox
 ```
 
-### Desde el código fuente (ahora mismo)
+### From source (right now)
 
-Requiere `pnpm` 10 (`corepack enable` o `npm i -g pnpm@10`):
+Requires `pnpm` 10 (`corepack enable` or `npm i -g pnpm@10`):
 
 ```bash
 git clone https://github.com/nahuelcostac/agent-hub.git
@@ -50,40 +62,44 @@ pnpm build
 pnpm start
 ```
 
-Para arrancarlo en modo sandbox sobre una carpeta temporal (sin tocar tu `HOME` real):
+To start it in sandbox mode on a temporary folder (without touching your real `HOME`):
 
 ```bash
 pnpm start -- --home /tmp/agent-hub-sandbox
 ```
 
-Al arrancar, Agent Hub:
-1. Inicia un servidor HTTP local exclusivamente en `http://127.0.0.1:4519` (o el siguiente puerto libre) protegido con un token aleatorio de sesión.
-2. Imprime la URL en la terminal y abre el navegador automáticamente (usa `--no-open` para desactivarlo).
-3. Muestra en la cabecera el indicador **`Sandbox mode`** (**`On`** si usaste `--home`, **`Off`** si opera sobre tu `HOME` real).
+On startup, Agent Hub:
+1. Starts a local HTTP server bound only to `http://127.0.0.1:4519` (or the next free port), protected with a random session token.
+2. Prints the URL in the terminal and opens the browser automatically (use `--no-open` to turn this off).
+3. Shows the **`Sandbox mode`** indicator in the header (**`On`** if you used `--home`, **`Off`** if it works on your real `HOME`).
 
-## Documentación para usuarios
+## User documentation
 
-- **[Guía de usuario](docs/user-guide.md):** primer arranque, modo sandbox, dashboard, instalación y gestión de skills, servidores MCP, revisión de cambios, backups y solución de problemas.
-- **[Seguridad y FAQ](docs/security.md):** qué ficheros puede modificar Agent Hub y cuáles nunca toca, cómo protege tus secretos, modelo del servidor local, backups/rollback y preguntas frecuentes.
+These guides are currently in Spanish.
 
-## Desarrollo
+- **[User guide](docs/user-guide.md):** first run, sandbox mode, dashboard, installing and managing skills, MCP servers, reviewing changes, backups and troubleshooting.
+- **[Security and FAQ](docs/security.md):** which files Agent Hub may change and which it never touches, how it protects your secrets, the local server model, backups/rollback and frequently asked questions.
 
-Si quieres contribuir o trabajar sobre el código fuente:
+## Development
+
+If you want to contribute or work on the source code:
 
 ```bash
 pnpm install
-pnpm dev            # servidor + SPA en vivo contra un HOME sandbox (.sandbox/)
-pnpm check          # lint (Biome + check-env-access), typecheck y tests
+pnpm dev            # server + live SPA against a sandbox HOME (.sandbox/)
+pnpm check          # lint (Biome + check-env-access), typecheck and tests
 ```
 
-- Producto (PRD): [docs/PRD.md](docs/PRD.md)
-- Arquitectura: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- Interfaces (contratos normativos): [docs/INTERFACES.md](docs/INTERFACES.md)
-- Plan y grafo de dependencias: [docs/PLAN.md](docs/PLAN.md)
-- Formatos nativos de harnesses: [docs/research/harness-formats.md](docs/research/harness-formats.md)
-- Cómo colaborar: [CONTRIBUTING.md](CONTRIBUTING.md) · [AGENTS.md](AGENTS.md) · [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md)
-- Regenerar capturas de documentación (en sandbox): [docs/images/capture.mjs](docs/images/capture.mjs)
+- Product (PRD): [docs/PRD.md](docs/PRD.md)
+- Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Interfaces (normative contracts): [docs/INTERFACES.md](docs/INTERFACES.md)
+- Plan and dependency graph: [docs/PLAN.md](docs/PLAN.md)
+- Native harness formats: [docs/research/harness-formats.md](docs/research/harness-formats.md)
+- How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md) · [AGENTS.md](AGENTS.md) · [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md)
+- Regenerate the documentation screenshots (in a sandbox): [docs/images/capture.mjs](docs/images/capture.mjs)
 
-## Licencia
+The project documentation under `docs/` is written in Spanish.
+
+## License
 
 [MIT](LICENSE)
