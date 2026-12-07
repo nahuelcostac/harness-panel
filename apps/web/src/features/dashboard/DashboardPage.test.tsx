@@ -148,7 +148,7 @@ test("shows a catalog error and retries without showing false zero counts", asyn
 
 test("has no axe violations on the dashboard", async () => {
   document.documentElement.lang = "en";
-  document.title = "Agent Hub";
+  document.title = "Harness Panel";
   renderDashboard();
   await screen.findByRole("region", { name: "Codex" });
 

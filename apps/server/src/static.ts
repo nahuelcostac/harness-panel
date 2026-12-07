@@ -7,9 +7,9 @@ import { getMimeType } from "hono/utils/mime";
 const WEB_ROOT = fileURLToPath(new URL("../../web/dist/web/", import.meta.url));
 const WEB_UNAVAILABLE_PAGE = `<!doctype html>
 <html lang="en">
-  <head><meta charset="utf-8"><title>Agent Hub unavailable</title></head>
+  <head><meta charset="utf-8"><title>Harness Panel unavailable</title></head>
   <body>
-    <h1>Agent Hub interface unavailable</h1>
+    <h1>Harness Panel interface unavailable</h1>
     <p>Run <code>pnpm -F @agent-hub/web build</code>, then reload this page.</p>
   </body>
 </html>`;

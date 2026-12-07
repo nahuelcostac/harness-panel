@@ -7,7 +7,7 @@ import { messages as skillDetailMessages } from "../features/skills/detail/messa
 import { messages as skillInstallMessages } from "../features/skills/install/messages.js";
 
 export const en = {
-  appName: "Agent Hub",
+  appName: "Harness Panel",
   comingSoon: "Coming soon",
   comingSoonDescription: "This screen is not available yet.",
   navigation: "Main navigation",

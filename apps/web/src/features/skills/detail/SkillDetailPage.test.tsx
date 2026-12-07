@@ -405,7 +405,7 @@ Body content still renders safely.
 
 test("has no axe violations on skill detail, diagnostics, and not-found views", async () => {
   document.documentElement.lang = "en";
-  document.title = "Agent Hub";
+  document.title = "Harness Panel";
 
   renderDetail("/skills/commit-helper");
   await screen.findByRole("heading", { level: 3, name: "Commit Helper" });

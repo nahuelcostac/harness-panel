@@ -163,7 +163,7 @@ async function main() {
     await mkdir(targetDir, { recursive: true });
     await writeFile(
       join(targetDir, "SKILL.md"),
-      `---\nname: ${skillName}\ndescription: A local fixture for Agent Hub smoke tests.\n---\nPrint a smoke test marker.\n`,
+      `---\nname: ${skillName}\ndescription: A local fixture for Harness Panel smoke tests.\n---\nPrint a smoke test marker.\n`,
     );
     stub = await startStub();
     const environment = core.createEnvironment({

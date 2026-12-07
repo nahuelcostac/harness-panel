@@ -195,11 +195,11 @@ test("generates harness columns dynamically from HarnessInfo[] and shows disable
     screen.queryByRole("button", { name: "How disabling works in Codex" }),
   ).toBeNull();
 
-  // Focusing the trigger reveals the tooltip explaining entry removal vs Agent Hub retention
+  // Focusing the trigger reveals the tooltip explaining entry removal vs Harness Panel retention
   await user.hover(claudeInfo);
   const tooltip = await screen.findByRole("tooltip");
   expect(tooltip.textContent).toContain("removes its entry");
-  expect(tooltip.textContent).toContain("Agent Hub keeps the definition");
+  expect(tooltip.textContent).toContain("Harness Panel keeps the definition");
 });
 
 test("toggles a server via ChangeReview and updates the view after apply", async () => {
@@ -412,7 +412,7 @@ test("multi-select imports unmanaged servers through ChangeReview and updates th
           {
             kind: "mcp.import",
             subject: body.names.join(", "),
-            summary: `Import ${body.names.join(", ")} into Agent Hub`,
+            summary: `Import ${body.names.join(", ")} into Harness Panel`,
           },
         ],
         diagnostics: [],
@@ -465,7 +465,7 @@ test("multi-select imports unmanaged servers through ChangeReview and updates th
   const dialog = await screen.findByRole("dialog", { name: "Review changes" });
   expect(
     within(dialog).getByText(
-      "Import postgres-analytics, local-sqlite into Agent Hub",
+      "Import postgres-analytics, local-sqlite into Harness Panel",
     ),
   ).toBeTruthy();
   await user.click(within(dialog).getByRole("button", { name: "Apply" }));

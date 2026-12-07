@@ -179,7 +179,7 @@ if (
   realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
   main(process.argv.slice(2)).catch(() => {
-    console.error("Could not start Agent Hub.");
+    console.error("Could not start Harness Panel.");
     process.exitCode = 1;
   });
 }

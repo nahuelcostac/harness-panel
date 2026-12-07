@@ -201,7 +201,7 @@ test("exposes sandbox status from prop or context (on, off, override)", async ()
 
 test("has no axe violations in the shell and playground", async () => {
   document.documentElement.lang = "en";
-  document.title = "Agent Hub";
+  document.title = "Harness Panel";
   renderShell();
   await screen.findByRole("heading", { level: 1, name: "Dashboard" });
 

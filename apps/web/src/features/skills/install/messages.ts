@@ -37,7 +37,7 @@ export const messages = {
   skillInstallLocalModeLegend: "Install mode",
   skillInstallModeCopy: "Copy",
   skillInstallModeCopyDescription:
-    "Copy the skill into Agent Hub's managed store so it stays self-contained.",
+    "Copy the skill into Harness Panel's managed store so it stays self-contained.",
   skillInstallModeLink: "Link — for developing your own skill",
   skillInstallModeLinkDescription:
     "Link directly to this folder so your edits take effect immediately without reinstalling.",
@@ -62,7 +62,7 @@ export const messages = {
   // Step 2: Inspect
   skillInstallInspectHeading: "Select skills to install",
   skillInstallScriptsWarning:
-    "Skills can contain scripts. Agent Hub never runs them, but review what you install.",
+    "Skills can contain scripts. Harness Panel never runs them, but review what you install.",
   skillInstallSourceSummaryGithub: "GitHub source",
   skillInstallSourceSummaryLocal: "Local folder",
   skillInstallCommitLabel: "Commit",
@@ -90,11 +90,11 @@ export const messages = {
   skillInstallInvalidName:
     "Skill name is invalid or reserved and cannot be installed.",
   skillInstallConflictManaged:
-    "Already installed and managed by Agent Hub. Remove or update the existing skill instead of overwriting it.",
+    "Already installed and managed by Harness Panel. Remove or update the existing skill instead of overwriting it.",
   skillInstallConflictExternal:
-    "A skill with this name already exists in {harnesses}. Agent Hub will not overwrite existing skills.",
+    "A skill with this name already exists in {harnesses}. Harness Panel will not overwrite existing skills.",
   skillInstallConflictExisting:
-    "A skill with this name already exists. Agent Hub will not overwrite existing skills.",
+    "A skill with this name already exists. Harness Panel will not overwrite existing skills.",
   skillInstallConflictDuplicate:
     "Multiple skills with this name were found in the same source.",
   skillInstallDiagnosticsHeading: "Diagnostics",

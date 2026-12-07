@@ -1,6 +1,6 @@
 # Protocolo de orquestación y flujo de trabajo
 
-> Aplica por igual a **subagentes de IA** y a **desarrolladores humanos** (que pueden usar sus propios agentes). La fuente de verdad es GitHub: Issues + Project "Agent Hub".
+> Aplica por igual a **subagentes de IA** y a **desarrolladores humanos** (que pueden usar sus propios agentes). La fuente de verdad es GitHub: Issues + Project "Harness Panel".
 
 ## 1. Roles
 

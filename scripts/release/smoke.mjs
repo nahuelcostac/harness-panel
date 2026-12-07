@@ -61,7 +61,7 @@ async function smoke() {
       html,
     )?.[1];
     assert.ok(token, "The HTML must contain the session token");
-    console.log("PASS / serves the Agent Hub HTML with a session token");
+    console.log("PASS / serves the Harness Panel HTML with a session token");
 
     const script = /<script\b[^>]*\bsrc="(\/assets\/[^"]+\.js)"/.exec(
       html,

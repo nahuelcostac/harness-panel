@@ -1,7 +1,7 @@
 {
   "name": "harness-panel",
   "version": "0.1.0",
-  "description": "Agent Hub, a local dashboard for managing skills and MCP servers across Claude Code and Codex.",
+  "description": "Harness Panel, a local dashboard for managing skills and MCP servers across Claude Code and Codex.",
   "type": "module",
   "bin": {
     "harness-panel": "server/dist/cli.js"
@@ -12,11 +12,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nahuelcostac/agent-hub.git"
+    "url": "git+https://github.com/nahuelcostac/harness-panel.git"
   },
-  "homepage": "https://github.com/nahuelcostac/agent-hub",
+  "homepage": "https://github.com/nahuelcostac/harness-panel",
   "bugs": {
-    "url": "https://github.com/nahuelcostac/agent-hub/issues"
+    "url": "https://github.com/nahuelcostac/harness-panel/issues"
   },
   "keywords": [
     "agent-hub",

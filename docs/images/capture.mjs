@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Captures documentation screenshots of Agent Hub against a disposable sandbox
+ * Captures documentation screenshots of Harness Panel against a disposable sandbox
  * populated with @agent-hub/testkit's `populatedHome` fixture.
  *
  * Prerequisites:
@@ -24,7 +24,7 @@ import { parseArgs } from "node:util";
 
 const REPO_ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const OUTPUT_DIR = resolve(fileURLToPath(new URL(".", import.meta.url)));
-const SANDBOX_DIR = "/tmp/agent-hub-demo";
+const SANDBOX_DIR = "/tmp/harness-panel-demo";
 const SERVER_CLI = join(REPO_ROOT, "apps/server/dist/cli.js");
 const VIEWPORT = { width: 1280, height: 800 };
 
@@ -123,7 +123,7 @@ async function startServer(sandboxDir, binDir) {
     child.once("close", (code, signal) => {
       rejectUrl(
         new Error(
-          `Agent Hub exited before startup (${code ?? signal}). ${stderr.trim()}`,
+          `Harness Panel exited before startup (${code ?? signal}). ${stderr.trim()}`,
         ),
       );
     });

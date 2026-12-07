@@ -50,7 +50,7 @@ export function requireToken(token: string): MiddlewareHandler {
     ) {
       throw new AgentHubError(
         "UNAUTHORIZED",
-        "A valid Agent Hub token is required.",
+        "A valid Harness Panel token is required.",
       );
     }
     await next();

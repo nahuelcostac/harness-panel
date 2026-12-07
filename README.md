@@ -1,14 +1,14 @@
-# Agent Hub
+# Harness Panel
 
-[![CI](https://github.com/nahuelcostac/agent-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/nahuelcostac/agent-hub/actions/workflows/ci.yml)
+[![CI](https://github.com/nahuelcostac/harness-panel/actions/workflows/ci.yml/badge.svg)](https://github.com/nahuelcostac/harness-panel/actions/workflows/ci.yml)
 
 A local, visual control panel for managing the **skills** and **MCP servers** of your AI coding tools (**Claude Code** and **Codex** in the MVP; more tools later) without editing JSON or TOML files by hand.
 
 > **MVP (0.x):** works on macOS and Linux for the user scope of Claude Code and Codex.
 
-![Agent Hub skills catalog, with the state of each skill in Claude Code and Codex](docs/images/cover.jpg)
+![Harness Panel skills catalog, with the state of each skill in Claude Code and Codex](docs/images/cover.jpg)
 
-## What Agent Hub does
+## What Harness Panel does
 
 - **Unified dashboard:** detects which harnesses you have installed, their version, where they keep their configuration and how many skills and MCP servers each one has.
 - **Skill management:** browse all your skills (managed and external), install new ones from GitHub or a local folder (copy or symlink mode) and enable or disable them per tool using each tool's native mechanisms.
@@ -38,7 +38,7 @@ A local, visual control panel for managing the **skills** and **MCP servers** of
 
 ### From version `0.1.0` (npx)
 
-Once version `0.1.0` is published on npm (tracked in [#44](https://github.com/nahuelcostac/agent-hub/issues/44)), you will be able to start Agent Hub directly, without installing anything globally:
+Once version `0.1.0` is published on npm (tracked in [#44](https://github.com/nahuelcostac/harness-panel/issues/44)), you will be able to start Harness Panel directly, without installing anything globally:
 
 ```bash
 npx harness-panel
@@ -47,7 +47,7 @@ npx harness-panel
 To try it without touching your real configuration, start it in **sandbox mode** pointing at a temporary folder:
 
 ```bash
-npx harness-panel --home /tmp/agent-hub-sandbox
+npx harness-panel --home /tmp/harness-panel-sandbox
 ```
 
 ### From source (right now)
@@ -55,8 +55,8 @@ npx harness-panel --home /tmp/agent-hub-sandbox
 Requires `pnpm` 10 (`corepack enable` or `npm i -g pnpm@10`):
 
 ```bash
-git clone https://github.com/nahuelcostac/agent-hub.git
-cd agent-hub
+git clone https://github.com/nahuelcostac/harness-panel.git
+cd harness-panel
 pnpm install
 pnpm build
 pnpm start
@@ -65,10 +65,10 @@ pnpm start
 To start it in sandbox mode on a temporary folder (without touching your real `HOME`):
 
 ```bash
-pnpm start -- --home /tmp/agent-hub-sandbox
+pnpm start -- --home /tmp/harness-panel-sandbox
 ```
 
-On startup, Agent Hub:
+On startup, Harness Panel:
 1. Starts a local HTTP server bound only to `http://127.0.0.1:4519` (or the next free port), protected with a random session token.
 2. Prints the URL in the terminal and opens the browser automatically (use `--no-open` to turn this off).
 3. Shows the **`Sandbox mode`** indicator in the header (**`On`** if you used `--home`, **`Off`** if it works on your real `HOME`).
@@ -78,7 +78,7 @@ On startup, Agent Hub:
 These guides are currently in Spanish.
 
 - **[User guide](docs/user-guide.md):** first run, sandbox mode, dashboard, installing and managing skills, MCP servers, reviewing changes, backups and troubleshooting.
-- **[Security and FAQ](docs/security.md):** which files Agent Hub may change and which it never touches, how it protects your secrets, the local server model, backups/rollback and frequently asked questions.
+- **[Security and FAQ](docs/security.md):** which files Harness Panel may change and which it never touches, how it protects your secrets, the local server model, backups/rollback and frequently asked questions.
 
 ## Development
 

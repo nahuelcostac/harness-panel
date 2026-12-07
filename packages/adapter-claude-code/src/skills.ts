@@ -40,7 +40,7 @@ function validateName(
       ),
     ];
   }
-  // Existing Claude Code skills can have names outside Agent Hub's install rules.
+  // Existing Claude Code skills can have names outside Harness Panel's install rules.
   if (
     !name ||
     name.startsWith(".") ||

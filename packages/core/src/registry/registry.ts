@@ -72,7 +72,7 @@ function parseRegistryData(raw: unknown, registryPath: string): RegistryData {
     Number.isInteger(version) &&
     version > REGISTRY_VERSION
   ) {
-    const message = `Registry version ${version} is newer than supported version ${REGISTRY_VERSION}. Upgrade Agent Hub to read this registry.`;
+    const message = `Registry version ${version} is newer than supported version ${REGISTRY_VERSION}. Upgrade Harness Panel to read this registry.`;
     const diagnostic: Diagnostic = {
       code: "REGISTRY_VERSION_UNSUPPORTED",
       severity: "error",
