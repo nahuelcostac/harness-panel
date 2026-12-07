@@ -90,5 +90,5 @@ jobs:
           gh release create "v$RELEASE_VERSION" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "Agent Hub $RELEASE_VERSION" \
+            --title "Harness Panel $RELEASE_VERSION" \
             --notes-file "$RUNNER_TEMP/release-notes.md"

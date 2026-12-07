@@ -218,7 +218,7 @@ describe("web assets", () => {
       name: "built web assets",
       files: {
         "web/index.html":
-          "<!doctype html><html><head><title>Agent Hub</title></head><body></body></html>",
+          "<!doctype html><html><head><title>Harness Panel</title></head><body></body></html>",
         "web/assets/main.js": 'console.log("app");',
         "outside.txt": "Private fixture.",
         "web/link.txt": { symlink: "outside.txt" },
@@ -274,7 +274,7 @@ describe("web assets", () => {
       const response = await app.request("/", { headers: { Host: host } });
       expect(response.status).toBe(503);
       expect(await response.text()).toContain(
-        "Agent Hub interface unavailable",
+        "Harness Panel interface unavailable",
       );
       expect((await app.request(health, { headers })).status).toBe(200);
     } finally {

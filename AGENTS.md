@@ -1,6 +1,6 @@
 # AGENTS.md — Instrucciones para agentes y colaboradores
 
-Agent Hub es una app local (Node + React) que gestiona skills y servidores MCP de varios harnesses de IA (MVP: Claude Code y Codex) desde una interfaz visual.
+Harness Panel es una app local (Node + React) que gestiona skills y servidores MCP de varios harnesses de IA (MVP: Claude Code y Codex) desde una interfaz visual.
 
 **Lee antes de empezar:** [docs/PRD.md](docs/PRD.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/INTERFACES.md](docs/INTERFACES.md) (normativo) · [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md) (flujo de trabajo) · [docs/research/harness-formats.md](docs/research/harness-formats.md).
 

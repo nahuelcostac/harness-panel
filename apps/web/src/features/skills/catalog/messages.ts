@@ -23,7 +23,7 @@ export const messages = {
   skillsCatalogUninstall: "Uninstall",
   skillsCatalogUninstallLabel: "Uninstall {skill}",
   skillsCatalogUninstallDescription:
-    "Review the changes to remove this skill from Agent Hub and the harnesses where it is installed.",
+    "Review the changes to remove this skill from Harness Panel and the harnesses where it is installed.",
   skillsCatalogReviewUninstall: "Review uninstall",
   skillsCatalogNoMatches: "No skills match your filters",
   skillsCatalogNoMatchesDescription:

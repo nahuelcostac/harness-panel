@@ -29,7 +29,7 @@ export const messages = {
     "Backups are automatic snapshots of your configuration files created before every change is applied. Once you install, toggle, or edit a skill or MCP server, a backup will appear here so you can restore it anytime.",
   backupsErrorTitle: "Could not load backups",
   backupsErrorDescription:
-    "Agent Hub could not read your backup history. Try again.",
+    "Harness Panel could not read your backup history. Try again.",
   backupsPlanErrorTitle: "Could not prepare restore plan",
   backupsPlanErrorFallback:
     "The restore plan for this backup could not be prepared. Try again.",

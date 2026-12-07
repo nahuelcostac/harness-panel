@@ -412,7 +412,7 @@ done
 **Resultado esperado:**
 - **Codex (`codex mcp add`)**: acepta `^[a-zA-Z0-9_:@/.-]+$` (incluidos `.`, `/`, `:`, `@`; cita claves como `[mcp_servers."a.b"]`); rechaza `"a b"` con `invalid server name 'a b' (use letters, numbers, '-', '_', ':', '@', '/', '.')`. El mismo regex se exige al iniciar servidores en `codex-rs/codex-mcp/src/rmcp_client.rs`.
 - **Claude Code (`claude mcp add`)**: solo acepta `^[A-Za-z0-9_-]+$` (rechaza `.`, espacios, `/`, `:`, `@`).
-- **Intersección segura para nombres nuevos en Agent Hub**: `^[A-Za-z0-9_-]+$`.
+- **Intersección segura para nombres nuevos en Harness Panel**: `^[A-Za-z0-9_-]+$`.
 
 ---
 

@@ -1,11 +1,11 @@
-# Agent Hub — Arquitectura
+# Harness Panel — Arquitectura
 
 > Estado: **aprobado** · 2026-11-30
 > Contratos de código en [INTERFACES.md](INTERFACES.md). Formatos nativos en [research/harness-formats.md](research/harness-formats.md).
 
 ## 1. Visión general
 
-Agent Hub es una **aplicación web local**: un proceso Node.js (`agent-hub`) que sirve una SPA React y una API HTTP en `127.0.0.1`. Toda la lógica vive en paquetes TypeScript independientes del transporte, de modo que más adelante puede envolverse en una app de escritorio sin reescribirla.
+Harness Panel es una **aplicación web local**: un proceso Node.js (`agent-hub`) que sirve una SPA React y una API HTTP en `127.0.0.1`. Toda la lógica vive en paquetes TypeScript independientes del transporte, de modo que más adelante puede envolverse en una app de escritorio sin reescribirla.
 
 ```
 ┌──────────────────────────── navegador (localhost) ───────────────────────────┐
@@ -70,14 +70,14 @@ web depende sólo de contracts (nunca de core ni de Node).
 
 Toda mutación sigue el mismo flujo, que es a la vez la característica de seguridad y la de UX ("inspeccionar cambios"):
 
-1. **Observar.** Los adaptadores leen los ficheros nativos (`list()`), el core lee su registro. El catálogo es la fusión de ambos. *Los ficheros nativos son la verdad sobre el estado actual*; el registro de Agent Hub sólo guarda lo que no está en ellos (origen de una skill, definición de un MCP desactivado en Claude, etc.).
+1. **Observar.** Los adaptadores leen los ficheros nativos (`list()`), el core lee su registro. El catálogo es la fusión de ambos. *Los ficheros nativos son la verdad sobre el estado actual*; el registro de Harness Panel sólo guarda lo que no está en ellos (origen de una skill, definición de un MCP desactivado en Claude, etc.).
 2. **Planificar.** Un servicio construye un `PlanningFs` (vista virtual del disco con *overlay* en memoria) y llama a los adaptadores (`planInstall`, `planSetEnabled`, …). Cada adaptador "escribe" sobre el overlay. Varias operaciones sobre el mismo fichero se componen naturalmente. Resultado: un `ChangePlan` con, por fichero, `before`/`after`, el hash de `before` (precondición) y diagnósticos.
 3. **Revisar.** La API devuelve el plan con diffs **redactados** (secretos enmascarados). La UI lo muestra; el usuario confirma.
 4. **Aplicar.** `ApplyEngine`: (a) comprueba que cada fichero sigue teniendo el hash de `before` — si no, `PLAN_STALE` y se re-planifica; (b) crea un **backup** de todos los ficheros afectados; (c) escribe cada fichero con escritura atómica (temp + `rename`, preservando permisos), crea/elimina symlinks; (d) si algo falla, revierte desde el backup; (e) registra el resultado.
 
 Los planes viven en memoria del servidor con TTL (10 min) e id opaco; aplicar un plan es idempotente-seguro (un plan aplicado no se puede re-aplicar).
 
-## 5. Almacenamiento de Agent Hub
+## 5. Almacenamiento de Harness Panel
 
 ```
 $AGENT_HUB_HOME (por defecto ~/.agent-hub, permisos 0700)
@@ -120,8 +120,8 @@ El registro canónico guarda cada servidor (`McpServer`) con su asignación por 
 | Filtración de secretos (env, headers) | Detección (nombres tipo `*_TOKEN`, `*_KEY`, `SECRET`, `PASSWORD`, `Authorization` y patrones de valor) → enmascarado en DTOs, diffs y logs; la UI edita secretos como "mantener / reemplazar"; se recomienda `fromEnv`. `registry.json` y backups con `0600`. |
 | Corromper la configuración del usuario | Ediciones quirúrgicas, precondición por hash, backup previo, escritura atómica, rollback, tests de preservación. |
 | Escrituras fuera de lugar | `PathGuard`: raíces permitidas por adaptador + `neverTouch` (credenciales, historiales, sesiones). |
-| Contenido malicioso en skills de GitHub | Agent Hub nunca ejecuta scripts de skills; muestra el contenido y un aviso antes de instalar; validación de nombres (sin `..`, `/`, control) y de rutas al extraer. |
-| Ejecución de servidores MCP | Fuera del MVP: Agent Hub no arranca servidores MCP. |
+| Contenido malicioso en skills de GitHub | Harness Panel nunca ejecuta scripts de skills; muestra el contenido y un aviso antes de instalar; validación de nombres (sin `..`, `/`, control) y de rutas al extraer. |
+| Ejecución de servidores MCP | Fuera del MVP: Harness Panel no arranca servidores MCP. |
 | Clobbering de `~/.claude.json` por Claude Code en ejecución | Re-lectura y comprobación de hash inmediatamente antes de escribir; edición mínima; aviso en la UI si se detecta un proceso de Claude Code activo (P2). |
 
 ## 8. Estrategia de testing e integración

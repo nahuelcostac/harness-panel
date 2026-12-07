@@ -67,7 +67,7 @@ function renderWizard() {
 
 async function expectNoAxeViolations() {
   document.documentElement.lang = "en";
-  document.title = "Agent Hub";
+  document.title = "Harness Panel";
   const results = await axe.run(document, {
     rules: { "color-contrast": { enabled: false } },
   });
@@ -106,7 +106,7 @@ test("completes the full GitHub install flow and navigates to the updated catalo
   expect(getCurrentStepButton().textContent).toContain("Inspect");
   expect(
     screen.getByText(
-      "Skills can contain scripts. Agent Hub never runs them, but review what you install.",
+      "Skills can contain scripts. Harness Panel never runs them, but review what you install.",
     ),
   ).toBeTruthy();
 
@@ -500,7 +500,7 @@ test("shows invalid and conflicting skills with reasons and disables their check
   expect(managedConflictBox.disabled).toBe(true);
   expect(managedConflictBox.checked).toBe(false);
   expect(
-    screen.getByText(/Already installed and managed by Agent Hub/),
+    screen.getByText(/Already installed and managed by Harness Panel/),
   ).toBeTruthy();
 
   expect(externalConflictBox.disabled).toBe(true);

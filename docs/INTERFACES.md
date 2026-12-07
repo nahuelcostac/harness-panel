@@ -1,4 +1,4 @@
-# Agent Hub — Especificación de interfaces compartidas
+# Harness Panel — Especificación de interfaces compartidas
 
 > Estado: **aprobado** · 2026-11-30
 > Este documento es **normativo**: las issues de implementación lo citan. Cambiar una interfaz aquí requiere una issue propia (`type:contract-change`) y aviso a los propietarios de los módulos afectados (ver [ORCHESTRATION.md](ORCHESTRATION.md#6-cambios-de-contrato)).
@@ -68,7 +68,7 @@ export type SkillSource =
   | { kind: 'skills-cli'; lockEntry: Record<string, unknown> }   // procedencia leída del lock de vercel-labs/skills
   | { kind: 'unknown' };
 
-/** Skill gestionada por Agent Hub (persistida en registry.json). */
+/** Skill gestionada por Harness Panel (persistida en registry.json). */
 export interface ManagedSkill {
   name: string;                     // = nombre de directorio; ^[a-z0-9][a-z0-9._-]{0,63}$
   manifest: SkillManifest;

@@ -1,4 +1,4 @@
-# Agent Hub — Plan del proyecto y grafo de dependencias
+# Harness Panel — Plan del proyecto y grafo de dependencias
 
 > Estado: **aprobado** · 2026-11-30
 > Fuente de verdad: GitHub Issues + Project. Este documento se genera a partir de `scripts/github/backlog/*.md` (validar con `node scripts/github/backlog.mjs`).

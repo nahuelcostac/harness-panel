@@ -5,7 +5,7 @@ export const messages = {
   mcpListImportButton: "Import",
   mcpListImportSelected: "Import ({count})",
   mcpListImportHint:
-    "External servers are defined directly in a tool's config. Select them to import into Agent Hub.",
+    "External servers are defined directly in a tool's config. Select them to import into Harness Panel.",
   mcpListSelectAllExternal: "Select all external servers for import",
   mcpListSelectServerForImport: "Select {server} for import",
   mcpListColumnSelect: "Select",
@@ -21,14 +21,14 @@ export const messages = {
   mcpListHarnessNotInstalled: "Not installed",
   mcpListDisableRemovesAria: "How disabling works in {harness}",
   mcpListDisableRemovesTooltip:
-    "Disabling a server in {harness} removes its entry from that tool's configuration. Agent Hub keeps the definition so you can re-enable it later.",
+    "Disabling a server in {harness} removes its entry from that tool's configuration. Harness Panel keeps the definition so you can re-enable it later.",
   mcpListEdit: "Edit",
   mcpListEditServer: "Edit {server}",
   mcpListRemove: "Remove",
   mcpListRemoveServer: "Remove {server}",
   mcpListErrorTitle: "Could not load MCP servers",
   mcpListErrorDescription:
-    "Agent Hub could not read your configured MCP servers. Try again.",
+    "Harness Panel could not read your configured MCP servers. Try again.",
   mcpListPlanErrorTitle: "Could not prepare change plan",
   mcpListPlanErrorFallback:
     "The requested change could not be planned. Try again.",
@@ -37,15 +37,15 @@ export const messages = {
   mcpListRemoveDialogDescription:
     "Choose where to remove this MCP server. You will review the exact file changes before anything is modified.",
   mcpListRemoveScopeLegend: "Removal scope",
-  mcpListRemoveAllLabel: "Remove from all tools and Agent Hub",
+  mcpListRemoveAllLabel: "Remove from all tools and Harness Panel",
   mcpListRemoveAllExternalLabel: "Remove from all tools",
   mcpListRemoveAllDescription:
-    "Deletes the server configuration from every tool and removes it from the Agent Hub registry.",
+    "Deletes the server configuration from every tool and removes it from the Harness Panel registry.",
   mcpListRemoveAllExternalDescription:
     "Deletes the server entry from every tool where it is currently configured.",
   mcpListRemoveSelectedLabel: "Remove from selected tools only",
   mcpListRemoveSelectedDescription:
-    "Removes the entry from the chosen tools while keeping the definition in Agent Hub.",
+    "Removes the entry from the chosen tools while keeping the definition in Harness Panel.",
   mcpListRemoveSelectToolsPrompt: "Choose tools to remove this server from:",
   mcpListRemoveCancel: "Cancel",
   mcpListRemoveConfirm: "Review removal",

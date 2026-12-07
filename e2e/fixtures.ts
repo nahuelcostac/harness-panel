@@ -29,7 +29,7 @@ function isolatedEnv(home: string) {
 export const skillName = "e2e-skill";
 export const skillMarkdown = `---
 name: ${skillName}
-description: A skill for the Agent Hub browser tests.
+description: A skill for the Harness Panel browser tests.
 ---
 
 # Browser test skill
@@ -89,7 +89,7 @@ export const test = base.extend<{ home: string; skillRepo: string }>({
     await git("add", "skills");
     await git(
       "-c",
-      "user.name=Agent Hub E2E",
+      "user.name=Harness Panel E2E",
       "-c",
       "user.email=e2e@example.test",
       "commit",
@@ -120,7 +120,7 @@ export const test = base.extend<{ home: string; skillRepo: string }>({
       child.once("close", (code, signal) =>
         reject(
           new Error(
-            `Agent Hub exited before startup (${code ?? signal}). ${stderr.trim()}`,
+            `Harness Panel exited before startup (${code ?? signal}). ${stderr.trim()}`,
           ),
         ),
       );
@@ -132,7 +132,7 @@ export const test = base.extend<{ home: string; skillRepo: string }>({
         ready,
         delay(10_000, undefined, { signal: timeout.signal }).then(() => {
           throw new Error(
-            `Agent Hub did not print its loopback URL. ${stderr.trim()}`,
+            `Harness Panel did not print its loopback URL. ${stderr.trim()}`,
           );
         }),
       ]);

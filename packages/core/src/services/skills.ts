@@ -450,7 +450,7 @@ export function createSkillService({
           diagnostics.push({
             code: "CONFLICT",
             severity: "error",
-            message: `Skill "${skillName}" is already managed by Agent Hub.`,
+            message: `Skill "${skillName}" is already managed by Harness Panel.`,
             path: existingManaged.storePath,
             field: "skills",
           });
@@ -516,7 +516,7 @@ export function createSkillService({
         if (targetAdapters.length === 0) {
           operations.push({
             kind: "skill.install",
-            summary: `Install '${skillName}' in Agent Hub`,
+            summary: `Install '${skillName}' in Harness Panel`,
             subject: skillName,
           });
         }
@@ -561,7 +561,7 @@ export function createSkillService({
         if (unmanaged) {
           throw new AgentHubError(
             "CONFLICT",
-            `Skill "${req.name}" is not managed by Agent Hub and cannot be assigned or removed.`,
+            `Skill "${req.name}" is not managed by Harness Panel and cannot be assigned or removed.`,
             {
               diagnostics: [
                 {
@@ -635,7 +635,7 @@ export function createSkillService({
             diagnostics.push({
               code: "CONFLICT",
               severity: "error",
-              message: `Skill "${req.name}" in ${adapter.displayName} is not linked to Agent Hub's managed store and will not be removed.`,
+              message: `Skill "${req.name}" in ${adapter.displayName} is not linked to Harness Panel's managed store and will not be removed.`,
               harnessId: adapter.id,
               path: entryPath,
             });
@@ -716,7 +716,7 @@ export function createSkillService({
                 {
                   code: "SKILL_UNMANAGED",
                   severity: "error",
-                  message: `Skill "${req.name}" is not managed by Agent Hub and cannot be uninstalled.`,
+                  message: `Skill "${req.name}" is not managed by Harness Panel and cannot be uninstalled.`,
                   field: "name",
                 },
               ],
@@ -749,7 +749,7 @@ export function createSkillService({
             diagnostics.push({
               code: "SKILL_EXTERNAL_PRESERVED",
               severity: "warning",
-              message: `Skill "${req.name}" in ${adapter.displayName} is not linked to Agent Hub's managed store and was left untouched.`,
+              message: `Skill "${req.name}" in ${adapter.displayName} is not linked to Harness Panel's managed store and was left untouched.`,
               harnessId: adapter.id,
               path: entryPath,
             });
@@ -799,7 +799,7 @@ export function createSkillService({
 
       operations.push({
         kind: "skill.uninstall",
-        summary: `Remove '${req.name}' from Agent Hub`,
+        summary: `Remove '${req.name}' from Harness Panel`,
         subject: req.name,
       });
 

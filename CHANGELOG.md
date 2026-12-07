@@ -11,6 +11,6 @@ y usa [versionado semántico](https://semver.org/lang/es/).
 - Catálogo de skills con estado por harness. Permite instalar desde un directorio local o GitHub, activar y desactivar por separado, desinstalar y actualizar las skills gestionadas de GitHub.
 - Gestión de servidores MCP por stdio y HTTP. Permite listar, crear, editar, importar y eliminar servidores y elegir en qué harnesses se activan.
 - Revisión de cambios por fichero con secretos enmascarados, confirmación antes de escribir y copias de seguridad con restauración. Las ediciones conservan el formato y las claves ajenas en JSON y TOML.
-- Paquete npm `harness-panel` con el servidor y la interfaz web. La opción `--home <directorio>` inicia Agent Hub con un HOME aislado.
+- Paquete npm `harness-panel` con el servidor y la interfaz web. La opción `--home <directorio>` inicia Harness Panel con un HOME aislado.
 
-[0.1.0]: https://github.com/nahuelcostac/agent-hub/releases/tag/v0.1.0
+[0.1.0]: https://github.com/nahuelcostac/harness-panel/releases/tag/v0.1.0

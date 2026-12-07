@@ -135,7 +135,7 @@ export function fromClaudeMcpEntry(
     diagnostics.push({
       code: "MCP_TRANSPORT_UNSUPPORTED",
       severity: "warning",
-      message: `MCP transport "${unsupportedTransport}" for server "${name}" is not supported by Agent Hub and is read-only.`,
+      message: `MCP transport "${unsupportedTransport}" for server "${name}" is not supported by Harness Panel and is read-only.`,
       harnessId: CLAUDE_CODE_ID,
       path: file,
       field: "transport.type",

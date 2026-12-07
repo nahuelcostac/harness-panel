@@ -241,7 +241,7 @@ test("replaces a secret, masks the input by default, and keeps the value out of 
 
 test("associates validation text with fields, announces errors, and passes axe", async () => {
   document.documentElement.lang = "en";
-  document.title = "Agent Hub";
+  document.title = "Harness Panel";
   const user = await renderForm();
   await user.type(screen.getByLabelText("Name", { exact: true }), "not valid");
   await user.click(screen.getByRole("button", { name: "Add variable" }));

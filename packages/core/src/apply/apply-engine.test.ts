@@ -68,7 +68,7 @@ async function tree(path: string): Promise<unknown> {
 }
 
 describe("ApplyEngine", () => {
-  it("uses private permissions below Agent Hub Home and standard permissions elsewhere", async () => {
+  it("uses private permissions below Harness Panel Home and standard permissions elsewhere", async () => {
     const config = at("custom", "codex", "config.toml");
     const registry = join(env.agentHubHome, "nested", "registry.json");
     const guard = createPathGuard({

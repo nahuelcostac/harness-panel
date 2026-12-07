@@ -20,7 +20,7 @@ export const messages = {
   skillDetailUninstall: "Uninstall",
   skillDetailUninstallLabel: "Uninstall {skill}",
   skillDetailUninstallDescription:
-    "Review the changes to remove this skill from Agent Hub and the tools where it is installed.",
+    "Review the changes to remove this skill from Harness Panel and the tools where it is installed.",
   skillDetailReviewUninstall: "Review uninstall",
   skillDetailPlanning: "Preparing changes…",
   skillDetailPlanError: "Could not prepare the changes. Try again.",

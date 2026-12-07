@@ -1,4 +1,4 @@
-# Contribuir a Agent Hub
+# Contribuir a Harness Panel
 
 ¡Bienvenido! Este proyecto lo construyen juntos desarrolladores humanos y agentes de IA, con el mismo flujo de trabajo.
 

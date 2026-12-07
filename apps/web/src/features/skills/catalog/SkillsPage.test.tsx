@@ -241,7 +241,7 @@ test("reports a load failure and retries to an empty catalog", async () => {
 
 test("has no axe violations in the catalog", async () => {
   document.documentElement.lang = "en";
-  document.title = "Agent Hub";
+  document.title = "Harness Panel";
   renderCatalog();
   await screen.findByRole("table");
   const results = await axe.run(document, {

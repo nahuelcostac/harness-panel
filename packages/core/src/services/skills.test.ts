@@ -601,7 +601,7 @@ describe("SkillService integration", () => {
         },
         {
           kind: "skill.uninstall",
-          summary: `Remove '${skillName}' from Agent Hub`,
+          summary: `Remove '${skillName}' from Harness Panel`,
           subject: skillName,
         },
       ]);
@@ -1253,7 +1253,7 @@ describe("SkillService integration", () => {
       path: join(ctx.box.home, "local-repo"),
     });
 
-    // Install into Agent Hub only (harnesses: []) with duplicate skill name deduplicated.
+    // Install into Harness Panel only (harnesses: []) with duplicate skill name deduplicated.
     const hubOnlyPlan = await standalone.planInstall({
       sourceId: inspected.sourceId,
       skills: ["pdf", "pdf"],
@@ -1263,7 +1263,7 @@ describe("SkillService integration", () => {
     expect(hubOnlyPlan.operations).toEqual([
       {
         kind: "skill.install",
-        summary: "Install 'pdf' in Agent Hub",
+        summary: "Install 'pdf' in Harness Panel",
         subject: "pdf",
       },
     ]);
