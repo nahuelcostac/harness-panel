@@ -192,7 +192,7 @@ async function main() {
     browser = await chromium.launch();
     const context = await browser.newContext({
       viewport: VIEWPORT,
-      colorScheme: "light",
+      colorScheme: "dark",
     });
     await context.route("**/*", (route) => {
       const origin = new URL(route.request().url()).origin;
