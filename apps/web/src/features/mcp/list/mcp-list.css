@@ -45,7 +45,7 @@
 }
 
 .mcp-plan-error-title {
-  font-weight: 660;
+  font-weight: 580;
 }
 
 .mcp-plan-error-message {
@@ -94,8 +94,11 @@
   border-bottom: 1px solid var(--border);
   background: var(--canvas);
   color: var(--muted);
-  font-size: var(--text-small);
-  font-weight: 650;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 450;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   vertical-align: middle;
   white-space: nowrap;
 }
@@ -152,13 +155,13 @@
 }
 
 .mcp-server-name {
-  font-weight: 660;
+  font-weight: 580;
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 
 .mcp-transport-badge {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-label);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -177,13 +180,7 @@
   border-radius: var(--radius-control);
   background: var(--canvas);
   color: var(--text);
-  font:
-    0.8125rem / 1.45 ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
+  font: 0.8125rem / 1.45 var(--font-mono);
   overflow-wrap: anywhere;
 }
 
@@ -283,7 +280,7 @@
 
 .mcp-remove-title {
   font-size: 1.25rem;
-  font-weight: 680;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -298,7 +295,7 @@
 .mcp-remove-legend {
   margin-bottom: calc(2 * var(--space));
   font-size: var(--text-small);
-  font-weight: 650;
+  font-weight: 540;
 }
 
 .mcp-remove-option {
@@ -323,7 +320,7 @@
 
 .mcp-remove-option-title {
   display: block;
-  font-weight: 640;
+  font-weight: 540;
 }
 
 .mcp-remove-option-desc {

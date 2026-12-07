@@ -28,10 +28,13 @@
 .skills-catalog-filters label {
   display: grid;
   flex: 1 1 8rem;
-  gap: var(--space);
+  gap: calc(1.5 * var(--space));
   color: var(--muted);
-  font-size: var(--text-small);
-  font-weight: 640;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 450;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
 }
 
 .skills-catalog-filters label:first-child {
@@ -44,9 +47,17 @@
   padding-inline: calc(3 * var(--space));
   border: 1px solid var(--control-border);
   border-radius: var(--radius-control);
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
   font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.skills-catalog-filters select {
+  padding-inline-end: 2.25rem;
 }
 
 .skills-catalog-scroll {
@@ -60,7 +71,7 @@
 }
 
 .skills-catalog-table thead {
-  background: var(--hover);
+  background: var(--canvas);
 }
 
 .skills-catalog-table :is(th, td) {
@@ -71,7 +82,11 @@
 
 .skills-catalog-table thead th {
   color: var(--muted);
-  font-size: var(--text-small);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 450;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -87,7 +102,13 @@
 }
 
 .skills-catalog-name {
-  font-weight: 660;
+  color: var(--text-strong);
+  font-weight: 560;
+  text-decoration-color: var(--rule);
+}
+
+.skills-catalog-name:hover {
+  color: var(--signal);
 }
 
 .skills-catalog-muted {

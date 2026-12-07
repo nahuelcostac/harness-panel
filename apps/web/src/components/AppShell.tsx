@@ -47,6 +47,9 @@ export function AppShell({
     resolvedSandboxMode = health.data.sandbox ? "on" : "off";
   }
   const { pathname } = useLocation();
+  const current = sections.find(({ path }) =>
+    path === "/" ? pathname === "/" : pathname.startsWith(path),
+  );
   const previousPath = useRef(pathname);
   const main = useRef<HTMLElement>(null);
 
@@ -83,6 +86,15 @@ export function AppShell({
         </nav>
       </aside>
       <header className="app-header">
+        <p className="app-breadcrumb" aria-hidden="true">
+          {t("appName")}
+          {current && (
+            <>
+              <span className="app-breadcrumb-separator">/</span>
+              <span className="app-breadcrumb-current">{t(current.name)}</span>
+            </>
+          )}
+        </p>
         <div className="sandbox-indicator" data-status={resolvedSandboxMode}>
           {t("sandboxMode")}{" "}
           <span>{t(sandboxLabels[resolvedSandboxMode])}</span>

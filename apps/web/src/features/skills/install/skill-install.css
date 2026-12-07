@@ -38,11 +38,14 @@
   padding: calc(2 * var(--space)) calc(3 * var(--space));
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
-  background: var(--surface);
+  background: var(--canvas);
   color: var(--muted);
-  font-size: var(--text-small);
-  font-weight: 600;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 450;
+  letter-spacing: var(--tracking-label);
   text-align: start;
+  text-transform: uppercase;
 }
 
 .skill-install-step-button:hover:where(:enabled) {
@@ -59,7 +62,6 @@
   border-color: var(--accent);
   background: var(--accent-surface);
   color: var(--accent);
-  font-weight: 680;
 }
 
 .skill-install-step[data-state="completed"] .skill-install-step-button {
@@ -73,15 +75,16 @@
   height: 1.5rem;
   flex: none;
   place-items: center;
-  border-radius: 999px;
-  background: var(--hover);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: transparent;
   color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: var(--text-label);
 }
 
 .skill-install-step-button[aria-current="step"] .skill-install-step-number,
 .skill-install-step[data-state="completed"] .skill-install-step-number {
+  border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -99,7 +102,7 @@
 
 .skill-install-heading {
   font-size: 1.25rem;
-  font-weight: 660;
+  font-weight: 580;
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
@@ -127,7 +130,7 @@
   border-radius: calc(var(--radius-control) - 2px);
   color: var(--muted);
   font-size: var(--text-small);
-  font-weight: 640;
+  font-weight: 540;
 }
 
 .skill-install-tabs button:hover:where(:enabled) {
@@ -155,7 +158,7 @@
 .skill-install-sublabel {
   color: var(--text);
   font-size: var(--text-small);
-  font-weight: 640;
+  font-weight: 540;
 }
 
 .skill-install-field input {
@@ -226,7 +229,7 @@
 
 .skill-install-mode-text strong {
   color: var(--text);
-  font-weight: 650;
+  font-weight: 540;
 }
 
 .skill-install-mode-text span {
@@ -293,7 +296,7 @@
 .skill-install-diagnostic-path code,
 .skill-install-harness-detail code,
 .skill-install-done-list code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 0.85em;
   overflow-wrap: anywhere;
 }
@@ -368,7 +371,7 @@
 }
 
 .skill-install-skill-name {
-  font-weight: 660;
+  font-weight: 580;
 }
 
 .skill-install-badge-invalid {
@@ -439,7 +442,7 @@
 
 .skill-install-diagnostics li strong {
   display: block;
-  font-weight: 660;
+  font-weight: 580;
 }
 
 .skill-install-diagnostic-path {
@@ -490,7 +493,7 @@
   border-radius: 999px;
   background: var(--accent-surface);
   color: var(--accent);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .skill-install-done-list {
@@ -514,7 +517,7 @@
 .skill-install-done-list dt {
   color: var(--muted);
   font-size: var(--text-small);
-  font-weight: 640;
+  font-weight: 540;
 }
 
 .skill-install-done-list dd {
