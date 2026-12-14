@@ -88,3 +88,16 @@ test("never renders images with unsafe or protocol-relative sources", () => {
   expect(screen.getByText("Image not shown: Data")).toBeTruthy();
   expect(screen.getByText("Image not shown: Proto")).toBeTruthy();
 });
+
+test("does not nest a load button inside links such as badges", () => {
+  const { container } = render(
+    <SkillMarkdown body="[![Build](https://img.example.com/badge.svg)](https://ci.example.com/)" />,
+  );
+
+  const link = screen.getByRole("link");
+  expect(link.getAttribute("href")).toBe("https://ci.example.com/");
+  expect(link.textContent).toBe("Remote image “Build” from img.example.com");
+  expect(container.querySelector("img")).toBeNull();
+  expect(container.querySelector("a button")).toBeNull();
+  expect(screen.queryByRole("button")).toBeNull();
+});
