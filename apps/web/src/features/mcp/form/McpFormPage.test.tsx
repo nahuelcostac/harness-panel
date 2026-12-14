@@ -222,10 +222,14 @@ test("replaces a secret, masks the input by default, and keeps the value out of 
   expect(field.value).toBe("");
   expect(field.type).toBe("password");
   await user.type(field, marker);
+  expect(field.value).toBe(marker);
+  expect(field.hasAttribute("value")).toBe(false);
+  expect(document.documentElement.outerHTML).not.toContain(marker);
   await user.click(screen.getByRole("button", { name: "Show value" }));
   expect(field.type).toBe("text");
   await user.click(screen.getByRole("button", { name: "Hide value" }));
   expect(field.type).toBe("password");
+  expect(field.value).toBe(marker);
   expect(document.body.textContent).not.toContain(marker);
 
   const dialog = await openReview(user);
@@ -233,6 +237,7 @@ test("replaces a secret, masks the input by default, and keeps the value out of 
     env: { GITHUB_PERSONAL_ACCESS_TOKEN: marker },
   });
   expect(dialog.outerHTML).not.toContain(marker);
+  expect(document.documentElement.outerHTML).not.toContain(marker);
   expect(JSON.stringify(window.localStorage)).not.toContain(marker);
   expect(JSON.stringify(window.sessionStorage)).not.toContain(marker);
   await applyReview(user, dialog, "github");

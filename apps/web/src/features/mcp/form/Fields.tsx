@@ -2,6 +2,7 @@ import {
   type ComponentProps,
   type FocusEvent,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -14,20 +15,46 @@ import {
   type ValueRow,
 } from "./form-draft.js";
 
-type TextFieldProps = ComponentProps<"input"> & {
+type TextFieldProps = Omit<ComponentProps<"input">, "value"> & {
   label: MessageKey;
   error?: MessageKey;
   hint?: MessageKey;
+  value?: string;
+  /**
+   * Keeps the value out of the serialized HTML. A controlled React input
+   * mirrors its value into the `value` attribute; a sensitive field is left
+   * uncontrolled and only its DOM `value` property is synced, so a masked
+   * secret never shows up in `outerHTML`. Must not change after mount.
+   */
+  sensitive?: boolean;
 };
 
-export function TextField({ label, error, hint, ...input }: TextFieldProps) {
+export function TextField({
+  label,
+  error,
+  hint,
+  sensitive = false,
+  value,
+  ...input
+}: TextFieldProps) {
   const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const description = error ?? hint;
+
+  useLayoutEffect(() => {
+    const element = inputRef.current;
+    if (sensitive && element && element.value !== (value ?? "")) {
+      element.value = value ?? "";
+    }
+  }, [sensitive, value]);
+
   return (
     <div className="mcp-form-field">
       <label htmlFor={id}>{t(label)}</label>
       <input
         {...input}
+        ref={inputRef}
+        value={sensitive ? undefined : value}
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={description ? `${id}-description` : undefined}
@@ -172,6 +199,7 @@ function ValueEditor({
           <TextField
             label="mcpFormValue"
             error={valueError}
+            sensitive
             type={visible ? "text" : "password"}
             autoComplete="new-password"
             onBlur={hideWhenFocusLeaves}
