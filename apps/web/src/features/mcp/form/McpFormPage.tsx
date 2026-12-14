@@ -184,6 +184,7 @@ function McpForm({ entry, harnesses, servers }: McpFormProps) {
                           ? "mcpFormRedactedField"
                           : undefined
                       }
+                      sensitive={arg.hidden}
                       type={arg.hidden ? "password" : "text"}
                       value={arg.value}
                       onChange={(event) =>
@@ -238,6 +239,7 @@ function McpForm({ entry, harnesses, servers }: McpFormProps) {
                     ? "mcpFormRedactedField"
                     : undefined
                 }
+                sensitive={draft.urlHidden}
                 type={draft.urlHidden ? "password" : "text"}
                 inputMode="url"
                 value={draft.url}
