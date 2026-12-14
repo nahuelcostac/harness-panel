@@ -31,6 +31,10 @@ export function usePlanSkillAssign() {
   return useApiMutation((api) => api.planSkillAssign);
 }
 
+export function usePlanSkillAdopt() {
+  return useApiMutation((api) => api.planSkillAdopt);
+}
+
 export function usePlanSkillUninstall() {
   return useApiMutation((api) => api.planSkillUninstall);
 }

@@ -206,6 +206,14 @@ export function SkillHarnessesSection({
                     harness.installed &&
                     harness.capabilities.skills.toggle &&
                     !readOnly;
+                  const canAdopt =
+                    !skill.managed &&
+                    Object.values(skill.harnesses).some(
+                      (entry) => entry.state !== "absent" && !entry.readOnly,
+                    ) &&
+                    state === "absent" &&
+                    harness.installed &&
+                    harness.capabilities.skills.install;
 
                   return (
                     <tr key={harness.id}>
@@ -283,6 +291,30 @@ export function SkillHarnessesSection({
                                   ? "skillDetailAdd"
                                   : "skillDetailRemove",
                               )}
+                            </Button>
+                          )}
+                          {canAdopt && (
+                            <Button
+                              variant="secondary"
+                              aria-disabled={busy || undefined}
+                              aria-label={formatDetailMessage(
+                                "skillDetailAddLabel",
+                                {
+                                  skill: skill.name,
+                                  harness: harness.displayName,
+                                },
+                              )}
+                              onClick={() =>
+                                onAction({
+                                  kind: "adopt",
+                                  input: {
+                                    name: skill.name,
+                                    harnesses: [harness.id],
+                                  },
+                                })
+                              }
+                            >
+                              {t("skillDetailAdd")}
                             </Button>
                           )}
                         </div>

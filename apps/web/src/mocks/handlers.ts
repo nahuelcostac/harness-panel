@@ -344,6 +344,20 @@ export function createHandlers() {
         harnessId,
       ),
     ),
+    bodyRoute(apiRoutes.planSkillAdopt, ({ name, harnesses }) =>
+      editSkill(name, "skill.adopt", (skill) => {
+        const dir = Object.values(skill.harnesses).find(
+          (entry) => entry.state !== "absent" && entry.dir,
+        )?.dir;
+        skill.managed = true;
+        if (dir) skill.source = { kind: "local", path: dir, mode: "link" };
+        for (const harnessId of harnesses) {
+          if (skill.harnesses[harnessId]?.state === "absent") {
+            skill.harnesses[harnessId] = skillEntry(name, harnessId, true);
+          }
+        }
+      }),
+    ),
     bodyRoute(apiRoutes.planSkillUninstall, ({ name }) =>
       editSkill(name, "skill.uninstall", () => {
         skills.delete(name);

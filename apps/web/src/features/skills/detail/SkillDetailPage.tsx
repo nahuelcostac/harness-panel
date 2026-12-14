@@ -3,6 +3,7 @@ import { useId, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
   useHarnesses,
+  usePlanSkillAdopt,
   usePlanSkillAssign,
   usePlanSkillToggle,
   usePlanSkillUninstall,
@@ -36,6 +37,7 @@ function SkillDetailContent({ name }: { name: string }) {
   const harnessesQuery = useHarnesses();
   const toggle = usePlanSkillToggle();
   const assign = usePlanSkillAssign();
+  const adopt = usePlanSkillAdopt();
   const uninstall = usePlanSkillUninstall();
   const [planning, setPlanning] = useState(false);
   const [planError, setPlanError] = useState(false);
@@ -61,6 +63,9 @@ function SkillDetailContent({ name }: { name: string }) {
           break;
         case "assign":
           plan = await assign.mutateAsync(action.input);
+          break;
+        case "adopt":
+          plan = await adopt.mutateAsync(action.input);
           break;
         case "uninstall":
           plan = await uninstall.mutateAsync(action.input);

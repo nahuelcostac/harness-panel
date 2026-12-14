@@ -165,6 +165,21 @@ test("reviews adding and removing a skill and confirms uninstall before review",
   });
 });
 
+test("offers Add for external skills only where they can be linked", async () => {
+  const user = renderCatalog();
+  await user.click(
+    await screen.findByRole("button", { name: "Add release-notes to Codex" }),
+  );
+  await applyReview();
+  await screen.findByRole("switch", {
+    name: "Enable release-notes in Codex",
+    checked: true,
+  });
+  expect(
+    screen.queryByRole("button", { name: "Add skill-creator to Claude Code" }),
+  ).toBeNull();
+});
+
 test("combines harness, state, source and case-insensitive text filters", async () => {
   const user = renderCatalog();
   await screen.findByRole("table");

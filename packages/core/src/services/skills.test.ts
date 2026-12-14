@@ -1313,3 +1313,211 @@ describe("SkillService integration", () => {
     expect(Object.keys(finalReg.mcpServers)).toEqual(["github"]);
   });
 });
+
+describe("SkillService.planAdopt", () => {
+  it("adopts an external skill in place and links it into another harness", async () => {
+    const ctx = await setupEnv({
+      files: {
+        ".claude/skills/external-tool/SKILL.md": skillMd(
+          "external-tool",
+          "User-installed external skill",
+        ),
+        ".claude/skills/external-tool/notes.md": "keep me\n",
+      },
+    });
+    const originalDir = join(ctx.box.home, ".claude/skills/external-tool");
+    const before = await snapshotDisk(originalDir);
+
+    const plan = changePlanSchema.parse(
+      await ctx.skills.planAdopt({
+        name: "external-tool",
+        harnesses: ["codex"],
+      }),
+    );
+
+    expect(plan.blocking).toBe(false);
+    expect(plan.operations.map((operation) => operation.kind)).toEqual([
+      "skill.adopt",
+      "skill.install",
+    ]);
+    expect(plan.changes.some((change) => change.kind === "copy-dir")).toBe(
+      false,
+    );
+    expect(
+      plan.changes.every((change) => !change.path.startsWith(originalDir)),
+    ).toBe(true);
+
+    await ctx.applyPlan(plan.id);
+
+    expect(
+      await readlink(join(ctx.box.home, ".codex/skills/external-tool")),
+    ).toBe(originalDir);
+    expect(await snapshotDisk(originalDir)).toEqual(before);
+    expect(await existsOnDisk(storeDirFor(ctx.env, "external-tool"))).toBe(
+      false,
+    );
+    const registryData = await ctx.registry.read(
+      createPlanningFs(
+        ctx.env,
+        createPathGuard({
+          writableRoots: [],
+          neverTouch: [],
+          sandboxRoot: ctx.env.homeDir,
+        }),
+      ),
+    );
+    expect(registryData.skills["external-tool"]).toMatchObject({
+      source: { kind: "local", path: originalDir, mode: "link" },
+      storePath: originalDir,
+      contentHash: await computeTreeHash(originalDir),
+      manifest: { name: "external-tool" },
+    });
+    expect(await ctx.catalog.skills()).toMatchObject([
+      {
+        name: "external-tool",
+        managed: true,
+        harnesses: {
+          "claude-code": { state: "enabled" },
+          codex: { state: "enabled" },
+        },
+      },
+    ]);
+
+    // Uninstalling removes the link Harness Panel created and keeps the original directory.
+    const uninstall = await ctx.skills.planUninstall({ name: "external-tool" });
+    expect(uninstall.blocking).toBe(false);
+    expect(uninstall.diagnostics).toContainEqual(
+      expect.objectContaining({
+        code: "SKILL_EXTERNAL_PRESERVED",
+        harnessId: "claude-code",
+      }),
+    );
+    await ctx.applyPlan(uninstall.id);
+    expect(
+      await existsOnDisk(join(ctx.box.home, ".codex/skills/external-tool")),
+    ).toBe(false);
+    expect(await snapshotDisk(originalDir)).toEqual(before);
+    expect(await ctx.catalog.skills()).toMatchObject([
+      { name: "external-tool", managed: false },
+    ]);
+  });
+
+  it("adopts a skill shared through a symlink without asking which harness to use", async () => {
+    const ctx = await setupEnv({
+      files: {
+        ".codex/skills/shared/SKILL.md": skillMd("shared", "Shared skill"),
+        ".claude/skills/shared": { symlink: ".codex/skills/shared" },
+      },
+    });
+    const realDir = join(ctx.box.home, ".codex/skills/shared");
+
+    const plan = await ctx.skills.planAdopt({
+      name: "shared",
+      harnesses: ["claude-code", "codex"],
+    });
+
+    expect(plan.blocking).toBe(false);
+    expect(plan.operations.map((operation) => operation.kind)).toEqual([
+      "skill.adopt",
+    ]);
+    await ctx.applyPlan(plan.id);
+    expect(await ctx.catalog.skills()).toMatchObject([
+      {
+        name: "shared",
+        managed: true,
+        source: { kind: "local", path: realDir, mode: "link" },
+      },
+    ]);
+  });
+
+  it("asks which copy to manage when harnesses hold different directories", async () => {
+    const ctx = await setupEnv({
+      files: {
+        ".claude/skills/twin/SKILL.md": skillMd("twin", "Claude copy"),
+        ".codex/skills/twin/SKILL.md": skillMd("twin", "Codex copy"),
+      },
+    });
+    const beforeDisk = await snapshotDisk(ctx.box.home);
+
+    const ambiguous = await ctx.skills.planAdopt({
+      name: "twin",
+      harnesses: [],
+    });
+    expect(ambiguous.blocking).toBe(true);
+    expect(ambiguous.changes).toEqual([]);
+    expect(ambiguous.diagnostics).toContainEqual(
+      expect.objectContaining({ code: "CONFLICT", field: "fromHarness" }),
+    );
+    expect(await snapshotDisk(ctx.box.home)).toEqual(beforeDisk);
+
+    const chosen = await ctx.skills.planAdopt({
+      name: "twin",
+      harnesses: [],
+      fromHarness: "codex",
+    });
+    expect(chosen.blocking).toBe(false);
+    await ctx.applyPlan(chosen.id);
+    expect(await ctx.catalog.skills()).toMatchObject([
+      {
+        name: "twin",
+        managed: true,
+        description: "Codex copy",
+        source: { path: join(ctx.box.home, ".codex/skills/twin") },
+      },
+    ]);
+  });
+
+  it("warns about Skills CLI skills and rejects managed, unknown or misplaced skills", async () => {
+    const ctx = await setupEnv({
+      files: {
+        ".agents/.skill-lock.json": `${JSON.stringify({
+          version: 3,
+          skills: { "cli-skill": { source: "example-org/skills" } },
+        })}\n`,
+        ".claude/skills/cli-skill/SKILL.md": skillMd("cli-skill", "From CLI"),
+        ".claude/skills/no-manifest/README.md": "no SKILL.md\n",
+      },
+    });
+
+    const cliPlan = await ctx.skills.planAdopt({
+      name: "cli-skill",
+      harnesses: ["codex"],
+    });
+    expect(cliPlan.blocking).toBe(false);
+    expect(cliPlan.diagnostics).toContainEqual(
+      expect.objectContaining({
+        code: "SKILL_SKILLS_CLI_MANAGED",
+        severity: "warning",
+      }),
+    );
+    await ctx.applyPlan(cliPlan.id);
+
+    await expect(
+      ctx.skills.planAdopt({ name: "cli-skill", harnesses: [] }),
+    ).rejects.toMatchObject({ code: "CONFLICT" });
+    await expect(
+      ctx.skills.planAdopt({ name: "missing", harnesses: [] }),
+    ).rejects.toMatchObject({ code: "NOT_FOUND" });
+    await expect(
+      ctx.skills.planAdopt({ name: "no-manifest", harnesses: [] }),
+    ).rejects.toMatchObject({ code: "NOT_FOUND" });
+    await expect(
+      ctx.skills.planAdopt({ name: "Bad Name", harnesses: [] }),
+    ).rejects.toMatchObject({ code: "VALIDATION" });
+  });
+
+  it("rejects adopting from a harness where the skill is absent", async () => {
+    const ctx = await setupEnv({
+      files: {
+        ".claude/skills/solo/SKILL.md": skillMd("solo", "Claude only"),
+      },
+    });
+    await expect(
+      ctx.skills.planAdopt({
+        name: "solo",
+        harnesses: [],
+        fromHarness: "codex",
+      }),
+    ).rejects.toMatchObject({ code: "NOT_FOUND" });
+  });
+});

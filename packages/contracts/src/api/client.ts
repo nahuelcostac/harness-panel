@@ -9,6 +9,7 @@ import {
   type PlanMcpRemoveRequest,
   type PlanMcpToggleRequest,
   type PlanMcpUpsertRequest,
+  type PlanSkillAdoptRequest,
   type PlanSkillAssignRequest,
   type PlanSkillInstallRequest,
   type PlanSkillToggleRequest,
@@ -66,6 +67,10 @@ export interface ApiClient {
     body: PlanSkillAssignRequest,
     options?: ApiRequestOptions,
   ): Promise<RouteResponse<"planSkillAssign">>;
+  planSkillAdopt(
+    body: PlanSkillAdoptRequest,
+    options?: ApiRequestOptions,
+  ): Promise<RouteResponse<"planSkillAdopt">>;
   planSkillUninstall(
     body: PlanSkillUninstallRequest,
     options?: ApiRequestOptions,
@@ -323,6 +328,8 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       callRoute("planSkillToggle", { body, requestOptions }),
     planSkillAssign: (body, requestOptions) =>
       callRoute("planSkillAssign", { body, requestOptions }),
+    planSkillAdopt: (body, requestOptions) =>
+      callRoute("planSkillAdopt", { body, requestOptions }),
     planSkillUninstall: (body, requestOptions) =>
       callRoute("planSkillUninstall", { body, requestOptions }),
     listSkillUpdates: (requestOptions) =>

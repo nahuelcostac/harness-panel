@@ -241,6 +241,21 @@ describe("createApiClient", () => {
         responseBody: fixtures.changePlan,
       },
       {
+        name: "planSkillAdopt",
+        invoke: (c) =>
+          c.planSkillAdopt({
+            name: "test-writer",
+            harnesses: ["codex"],
+          }),
+        expectedMethod: "POST",
+        expectedPath: "/api/skills/plan/adopt",
+        expectedBody: {
+          name: "test-writer",
+          harnesses: ["codex"],
+        },
+        responseBody: fixtures.changePlan,
+      },
+      {
         name: "planSkillUninstall",
         invoke: (c) => c.planSkillUninstall({ name: "api-docs" }),
         expectedMethod: "POST",

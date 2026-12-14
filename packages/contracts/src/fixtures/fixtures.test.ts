@@ -28,6 +28,7 @@ describe("API response fixtures", () => {
       planSkillInstall: changePlanFixture,
       planSkillToggle: changePlanFixture,
       planSkillAssign: changePlanFixture,
+      planSkillAdopt: changePlanFixture,
       planSkillUninstall: changePlanFixture,
       listSkillUpdates: skillUpdatesFixture,
       planSkillUpdate: changePlanFixture,

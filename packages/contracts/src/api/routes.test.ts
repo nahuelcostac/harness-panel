@@ -15,6 +15,7 @@ import {
   planMcpRemoveRequestSchema,
   planMcpToggleRequestSchema,
   planMcpUpsertRequestSchema,
+  planSkillAdoptRequestSchema,
   planSkillAssignRequestSchema,
   planSkillInstallRequestSchema,
   planSkillToggleRequestSchema,
@@ -38,6 +39,7 @@ describe("apiRoutes table (INTERFACES.md §2)", () => {
       { method: "POST", path: "/api/skills/plan/install" },
       { method: "POST", path: "/api/skills/plan/toggle" },
       { method: "POST", path: "/api/skills/plan/assign" },
+      { method: "POST", path: "/api/skills/plan/adopt" },
       { method: "POST", path: "/api/skills/plan/uninstall" },
       { method: "GET", path: "/api/skills/updates" },
       { method: "POST", path: "/api/skills/plan/update" },
@@ -247,6 +249,25 @@ describe("API request and response schemas", () => {
         installed: true,
       }).success,
     ).toBe(true);
+    expect(
+      planSkillAdoptRequestSchema.safeParse({
+        name: "commit-helper",
+        harnesses: ["codex"],
+      }).success,
+    ).toBe(true);
+    expect(
+      planSkillAdoptRequestSchema.safeParse({
+        name: "commit-helper",
+        harnesses: [],
+        fromHarness: "claude-code",
+      }).success,
+    ).toBe(true);
+    expect(
+      planSkillAdoptRequestSchema.safeParse({
+        name: "commit-helper",
+        harnesses: "codex",
+      }).success,
+    ).toBe(false);
     expect(
       planSkillUninstallRequestSchema.safeParse({ name: "commit-helper" })
         .success,
