@@ -30,6 +30,8 @@ async function setup(onTestFinished: (cleanup: () => Promise<void>) => void) {
     files: {
       ...populatedHome.files,
       [`sources/${name}/SKILL.md`]: skillMd,
+      ".codex/skills/legacy-tool/SKILL.md":
+        "---\nname: legacy-tool\ndescription: Legacy Codex skill.\n---\n",
       ...Object.fromEntries(
         Array.from({ length: 205 }, (_, i) => [
           `.claude/skills/commit-helper/references/item-${i}.md`,
@@ -170,6 +172,44 @@ it("inspects, installs, toggles, assigns and uninstalls through the shared plan 
   expect((await list()).some((skill) => skill.name === name)).toBe(false);
 });
 
+it("adopts an external skill in place and adds it to another harness", async ({
+  onTestFinished,
+}) => {
+  const { responseData, sandbox } = await setup(onTestFinished);
+  const skillPath = ".claude/skills/commit-helper/SKILL.md";
+  const original = await sandbox.read(skillPath);
+  const detail = () =>
+    responseData(apiRoutes.getSkill, { param: "commit-helper" });
+  expect(await detail()).toMatchObject({
+    managed: false,
+    harnesses: { codex: { state: "absent" } },
+  });
+
+  const adopt = await responseData(apiRoutes.planSkillAdopt, {
+    body: { name: "commit-helper", harnesses: ["codex"] },
+  });
+  expect(adopt.blocking).toBe(false);
+  await responseData(apiRoutes.applyPlan, { param: adopt.id });
+
+  expect(await detail()).toMatchObject({
+    managed: true,
+    source: { kind: "local", mode: "link" },
+    harnesses: {
+      "claude-code": { state: "enabled" },
+      codex: { state: "enabled" },
+    },
+  });
+  expect(await sandbox.read(skillPath)).toBe(original);
+
+  const readOnly = await responseData(apiRoutes.planSkillAdopt, {
+    body: { name: "legacy-tool", harnesses: ["claude-code"] },
+  });
+  expect(readOnly.blocking).toBe(true);
+  expect(readOnly.diagnostics).toContainEqual(
+    expect.objectContaining({ code: "SKILL_READ_ONLY_SOURCE" }),
+  );
+});
+
 it("validates POST bodies for skill routes", async ({ onTestFinished }) => {
   const { request } = await setup(onTestFinished);
   for (const route of [
@@ -177,6 +217,7 @@ it("validates POST bodies for skill routes", async ({ onTestFinished }) => {
     apiRoutes.planSkillInstall,
     apiRoutes.planSkillToggle,
     apiRoutes.planSkillAssign,
+    apiRoutes.planSkillAdopt,
     apiRoutes.planSkillUninstall,
     apiRoutes.planSkillUpdate,
   ]) {

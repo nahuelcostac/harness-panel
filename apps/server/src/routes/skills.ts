@@ -17,6 +17,7 @@ export function mountSkillRoutes(
     planSkillInstall,
     planSkillToggle,
     planSkillAssign,
+    planSkillAdopt,
     planSkillUninstall,
     planSkillUpdate,
   } = apiRoutes;
@@ -45,6 +46,10 @@ export function mountSkillRoutes(
   app.post(planSkillAssign.path, async (c) => {
     const input = await readJsonBody(c, planSkillAssign.request);
     return c.json(await plans.toDto(await skills.planAssign(input)));
+  });
+  app.post(planSkillAdopt.path, async (c) => {
+    const input = await readJsonBody(c, planSkillAdopt.request);
+    return c.json(await plans.toDto(await skills.planAdopt(input)));
   });
   app.post(planSkillUninstall.path, async (c) => {
     const input = await readJsonBody(c, planSkillUninstall.request);

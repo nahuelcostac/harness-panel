@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router";
 import {
   useHarnesses,
+  usePlanSkillAdopt,
   usePlanSkillAssign,
   usePlanSkillToggle,
   usePlanSkillUninstall,
@@ -36,6 +37,7 @@ export default function SkillsPage() {
   const skillsQuery = useSkills();
   const toggle = usePlanSkillToggle();
   const assign = usePlanSkillAssign();
+  const adopt = usePlanSkillAdopt();
   const uninstall = usePlanSkillUninstall();
   const [filters, setFilters] = useState(emptyFilters);
   const [planning, setPlanning] = useState(false);
@@ -58,6 +60,9 @@ export default function SkillsPage() {
           break;
         case "assign":
           plan = await assign.mutateAsync(action.input);
+          break;
+        case "adopt":
+          plan = await adopt.mutateAsync(action.input);
           break;
         case "uninstall":
           plan = await uninstall.mutateAsync(action.input);

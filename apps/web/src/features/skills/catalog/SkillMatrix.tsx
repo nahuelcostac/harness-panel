@@ -2,6 +2,7 @@ import type {
   CatalogSkill,
   HarnessInfo,
   HarnessSkillState,
+  PlanSkillAdoptRequest,
   PlanSkillAssignRequest,
   PlanSkillToggleRequest,
   PlanSkillUninstallRequest,
@@ -16,6 +17,7 @@ import { type MessageKey, t } from "../../../i18n/index.js";
 export type SkillAction =
   | { kind: "toggle"; input: PlanSkillToggleRequest }
   | { kind: "assign"; input: PlanSkillAssignRequest }
+  | { kind: "adopt"; input: PlanSkillAdoptRequest }
   | { kind: "uninstall"; input: PlanSkillUninstallRequest };
 
 export const sourceLabels = {
@@ -74,6 +76,14 @@ function HarnessCell({
     harness.installed &&
     harness.capabilities.skills.toggle &&
     !readOnly;
+  const canAdopt =
+    !skill.managed &&
+    Object.values(skill.harnesses).some(
+      (entry) => entry.state !== "absent" && !entry.readOnly,
+    ) &&
+    state === "absent" &&
+    harness.installed &&
+    harness.capabilities.skills.install;
 
   return (
     <td>
@@ -122,6 +132,25 @@ function HarnessCell({
             }
           >
             {t(state === "absent" ? "skillsCatalogAdd" : "skillsCatalogRemove")}
+          </Button>
+        )}
+        {canAdopt && (
+          <Button
+            variant="secondary"
+            aria-disabled={busy || undefined}
+            aria-label={actionLabel(
+              "skillsCatalogAddLabel",
+              name,
+              harness.displayName,
+            )}
+            onClick={() =>
+              onAction({
+                kind: "adopt",
+                input: { name, harnesses: [harnessId] },
+              })
+            }
+          >
+            {t("skillsCatalogAdd")}
           </Button>
         )}
       </div>

@@ -340,6 +340,27 @@ test("supports assign and uninstall actions through change review", async () => 
   expect(screen.queryByRole("link", { name: "test-writer" })).toBeNull();
 });
 
+test("adds an external skill to another tool by bringing it under management", async () => {
+  const { user } = renderDetail("/skills/release-notes");
+  await user.click(
+    await screen.findByRole("button", { name: "Add release-notes to Codex" }),
+  );
+  await applyReview(user);
+  await screen.findByRole("switch", {
+    name: "Enable release-notes in Codex",
+    checked: true,
+  });
+  expect(
+    screen.getByRole("button", { name: "Uninstall release-notes" }),
+  ).toBeTruthy();
+  expect(screen.getByText("Symbolic link")).toBeTruthy();
+  cleanup();
+
+  renderDetail("/skills/skill-creator");
+  await screen.findByText("Read only");
+  expect(screen.queryByRole("button", { name: /^Add / })).toBeNull();
+});
+
 test("shows not-found state for an unknown skill and links back to catalog", async () => {
   const { user } = renderDetail("/skills/does-not-exist");
 

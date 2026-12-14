@@ -218,6 +218,7 @@ Base `/api`. Todas las peticiones llevan `X-Agent-Hub-Token`. Respuestas JSON; e
 | `POST /skills/plan/install` | `{ sourceId; skills: string[]; harnesses: HarnessId[]; mode?: 'link'\|'copy' }` | `ChangePlan` |
 | `POST /skills/plan/toggle` | `{ name; harnessId; enabled: boolean }` | `ChangePlan` |
 | `POST /skills/plan/assign` | `{ name; harnessId; installed: boolean }` | `ChangePlan` (añadir/quitar de un harness una skill gestionada) |
+| `POST /skills/plan/adopt` | `{ name; harnesses: HarnessId[]; fromHarness?: HarnessId }` | `ChangePlan` (gestionar una skill externa en su directorio actual, como fuente `local` en modo `link`, y añadirla a `harnesses`; #51) |
 | `POST /skills/plan/uninstall` | `{ name }` | `ChangePlan` |
 | `GET /skills/updates` | — | `Array<{ name; current?: string; latest?: string; updateAvailable: boolean; diagnostics }>` |
 | `POST /skills/plan/update` | `{ names: string[] }` | `ChangePlan` |
@@ -388,7 +389,7 @@ export interface AgentHubServices {
   catalog: { skills(): Promise<CatalogSkill[]>; skill(name: string): Promise<CatalogSkill & { files: string[]; skillMd: string }>; mcp(): Promise<CatalogMcpServer[]> };
   skills: {
     inspectSource(input): Promise<{ sourceId: string; resolved: SkillSource; skills: DiscoveredSkill[] }>;
-    planInstall(req): Promise<ChangePlan>; planToggle(req): Promise<ChangePlan>; planAssign(req): Promise<ChangePlan>;
+    planInstall(req): Promise<ChangePlan>; planToggle(req): Promise<ChangePlan>; planAssign(req): Promise<ChangePlan>; planAdopt(req): Promise<ChangePlan>;
     planUninstall(req): Promise<ChangePlan>; checkUpdates(): Promise<unknown[]>; planUpdate(req): Promise<ChangePlan>;
   };
   mcp: { planUpsert(req): Promise<ChangePlan>; planToggle(req): Promise<ChangePlan>; planRemove(req): Promise<ChangePlan>; planImport(req): Promise<ChangePlan> };

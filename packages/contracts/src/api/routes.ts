@@ -124,6 +124,14 @@ export type PlanSkillAssignRequest = z.infer<
   typeof planSkillAssignRequestSchema
 >;
 
+export const planSkillAdoptRequestSchema = z.object({
+  name: z.string().min(1),
+  harnesses: z.array(harnessIdSchema),
+  fromHarness: harnessIdSchema.optional(),
+});
+
+export type PlanSkillAdoptRequest = z.infer<typeof planSkillAdoptRequestSchema>;
+
 export const planSkillUninstallRequestSchema = z.object({
   name: z.string().min(1),
 });
@@ -277,6 +285,12 @@ export const apiRoutes = {
     method: "POST",
     path: "/api/skills/plan/assign",
     request: planSkillAssignRequestSchema,
+    response: changePlanSchema,
+  },
+  planSkillAdopt: {
+    method: "POST",
+    path: "/api/skills/plan/adopt",
+    request: planSkillAdoptRequestSchema,
     response: changePlanSchema,
   },
   planSkillUninstall: {

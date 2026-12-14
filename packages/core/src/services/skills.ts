@@ -16,12 +16,14 @@ import {
   type InspectSkillSourceResponse,
   type ManagedSkill,
   type PlannedOperation,
+  type PlanSkillAdoptRequest,
   type PlanSkillAssignRequest,
   type PlanSkillInstallRequest,
   type PlanSkillToggleRequest,
   type PlanSkillUninstallRequest,
   type PlanSkillUpdateRequest,
   SKILL_NAME_RE,
+  type SkillPresence,
   type SkillSource,
   type SkillSourceInspectInput,
   type SkillUpdatesResponse,
@@ -45,6 +47,7 @@ import {
 } from "../registry/index.js";
 import { SKILL_DIAGNOSTIC_CODES } from "../skills/index.js";
 import type { SkillSourceResolver } from "../sources/index.js";
+import { readSkillsLock } from "../sources/skills-lock.js";
 import { createSourceStaging, type SourceStaging } from "./source-staging.js";
 import { createSkillUpdates } from "./updates.js";
 
@@ -71,6 +74,12 @@ export interface SkillService {
   ): Promise<InspectSkillSourceResponse>;
   planInstall(req: PlanSkillInstallRequest): Promise<ChangePlan>;
   planAssign(req: PlanSkillAssignRequest): Promise<ChangePlan>;
+  /**
+   * Bring an unmanaged skill under management in place: register its current
+   * directory as a `local` source in `link` mode (nothing is copied, moved or
+   * rewritten) and link it into `harnesses`.
+   */
+  planAdopt(req: PlanSkillAdoptRequest): Promise<ChangePlan>;
   planToggle(req: PlanSkillToggleRequest): Promise<ChangePlan>;
   planUninstall(req: PlanSkillUninstallRequest): Promise<ChangePlan>;
   checkUpdates(): Promise<SkillUpdatesResponse>;
@@ -266,6 +275,21 @@ async function existsInAnyHarness(
     }
   }
   return false;
+}
+
+async function listPresences(
+  env: Environment,
+  fs: PlanningFs,
+  allAdapters: readonly HarnessAdapter[],
+  name: string,
+): Promise<SkillPresence[]> {
+  const presences: SkillPresence[] = [];
+  for (const adapter of allAdapters) {
+    const ctx = createAdapterContext(env, adapter, fs);
+    const listed = await adapter.skills.list(ctx);
+    presences.push(...listed.filter((presence) => presence.name === name));
+  }
+  return presences;
 }
 
 function indexDiscoveredSkills(skills: readonly DiscoveredSkill[]): {
@@ -654,6 +678,159 @@ export function createSkillService({
           diagnostics.push(...adapterDiags);
         }
       }
+
+      const changes = await fs.changes();
+      return planStore.create({ operations, changes, diagnostics });
+    },
+
+    async planAdopt(req) {
+      assertValidSkillName(req.name);
+      const allAdapters = listAdapters(adapters);
+      const uniqueHarnessIds = [...new Set(req.harnesses)];
+      const targetAdapters = uniqueHarnessIds.map((harnessId) =>
+        resolveAdapter(adapters, harnessId),
+      );
+      if (req.fromHarness !== undefined) {
+        resolveAdapter(adapters, req.fromHarness);
+      }
+
+      const fs = createPlanFs(env, targetAdapters, allAdapters, true);
+      const currentRegistry = await registry.read(fs);
+      if (currentRegistry.skills[req.name]) {
+        throw new AgentHubError(
+          "CONFLICT",
+          `Skill "${req.name}" is already managed by Harness Panel.`,
+        );
+      }
+
+      const presences = await listPresences(env, fs, allAdapters, req.name);
+      if (presences.length === 0) {
+        throw new AgentHubError("NOT_FOUND", `Skill "${req.name}" not found.`);
+      }
+
+      const operations: PlannedOperation[] = [];
+      const diagnostics: Diagnostic[] = [];
+
+      const candidates =
+        req.fromHarness === undefined
+          ? presences
+          : presences.filter(
+              (presence) => presence.harnessId === req.fromHarness,
+            );
+      if (candidates.length === 0) {
+        throw new AgentHubError(
+          "NOT_FOUND",
+          `Skill "${req.name}" is not present in harness "${req.fromHarness}".`,
+        );
+      }
+
+      const realDirs = new Set(candidates.map((presence) => presence.realDir));
+      if (realDirs.size > 1) {
+        diagnostics.push({
+          code: "CONFLICT",
+          severity: "error",
+          message: `Skill "${req.name}" exists in different directories (${[...realDirs].join(", ")}). Choose which one to manage.`,
+          field: "fromHarness",
+        });
+        return planStore.create({ operations, changes: [], diagnostics });
+      }
+
+      const source =
+        candidates.find((presence) => presence.manifest !== undefined) ??
+        candidates[0];
+      if (source?.readOnly) {
+        diagnostics.push({
+          code: "SKILL_READ_ONLY_SOURCE",
+          severity: "error",
+          message: `Skill "${req.name}" lives in a read-only location of ${source.harnessId} and cannot be managed by Harness Panel.`,
+          harnessId: source.harnessId,
+          path: source.dir,
+        });
+        return planStore.create({ operations, changes: [], diagnostics });
+      }
+      if (!source?.manifest) {
+        diagnostics.push({
+          code: "SKILL_MANIFEST_INVALID",
+          severity: "error",
+          message: `Skill "${req.name}" is missing a valid SKILL.md manifest.`,
+          path: source?.realDir,
+        });
+        return planStore.create({ operations, changes: [], diagnostics });
+      }
+
+      const sourceDir = source.realDir;
+      let contentHash: string;
+      try {
+        contentHash = await computeTreeHash(sourceDir);
+      } catch (error) {
+        if (error instanceof AgentHubError && error.code === "NOT_FOUND") {
+          diagnostics.push({
+            code: "SOURCE_DIR_MISSING",
+            severity: "error",
+            message: `Skill "${req.name}" directory is no longer available at ${sourceDir}.`,
+            path: sourceDir,
+          });
+          return planStore.create({ operations, changes: [], diagnostics });
+        }
+        throw error;
+      }
+
+      const skillsLock = await readSkillsLock(env, fs);
+      if (Object.hasOwn(skillsLock.entries, req.name)) {
+        diagnostics.push({
+          code: "SKILL_SKILLS_CLI_MANAGED",
+          severity: "warning",
+          message: `Skill "${req.name}" was installed with the Skills CLI (npx skills). Harness Panel will link to its directory; keep updating it with the Skills CLI.`,
+          path: sourceDir,
+        });
+      }
+
+      const presentIn = new Set(
+        presences.map((presence) => presence.harnessId),
+      );
+      for (const adapter of targetAdapters) {
+        if (presentIn.has(adapter.id)) continue;
+        if (!adapter.capabilities.skills.install) {
+          diagnostics.push({
+            code: "HARNESS_CAPABILITY_UNSUPPORTED",
+            severity: "error",
+            message: `Harness "${adapter.displayName}" does not support skill installation.`,
+            harnessId: adapter.id,
+          });
+          continue;
+        }
+        const ctx = createAdapterContext(env, adapter, fs);
+        diagnostics.push(
+          ...(await adapter.skills.planInstall(ctx, {
+            name: req.name,
+            targetDir: sourceDir,
+          })),
+        );
+        operations.push({
+          kind: "skill.install",
+          summary: `Install '${req.name}' in ${adapter.displayName}`,
+          harnessId: adapter.id,
+          subject: req.name,
+        });
+      }
+
+      const timestamp = new Date(now()).toISOString();
+      const nextRegistry: RegistryData = structuredClone(currentRegistry);
+      nextRegistry.skills[req.name] = {
+        name: req.name,
+        manifest: structuredClone(source.manifest),
+        source: { kind: "local", path: sourceDir, mode: "link" },
+        storePath: sourceDir,
+        contentHash,
+        installedAt: timestamp,
+        updatedAt: timestamp,
+      };
+      registry.write(fs, nextRegistry);
+      operations.unshift({
+        kind: "skill.adopt",
+        summary: `Manage '${req.name}' with Harness Panel (linked to ${sourceDir})`,
+        subject: req.name,
+      });
 
       const changes = await fs.changes();
       return planStore.create({ operations, changes, diagnostics });
