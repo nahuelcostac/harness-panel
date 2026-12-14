@@ -340,6 +340,18 @@
   border-radius: var(--radius-control);
 }
 
+.skill-detail-image-placeholder {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(2 * var(--space));
+  padding: calc(1.5 * var(--space)) calc(2 * var(--space));
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  font-size: 0.875em;
+}
+
 .skill-detail-neutralized-link {
   color: var(--muted);
 }

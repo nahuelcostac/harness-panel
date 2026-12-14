@@ -49,6 +49,12 @@ export const messages = {
   skillDetailFilesEmpty: "No files found in this skill directory.",
   skillDetailMarkdownHeading: "SKILL.md",
   skillDetailMarkdownEmpty: "No documentation content in SKILL.md.",
+  skillDetailImageRemote: "Remote image from {host}",
+  skillDetailImageRemoteNamed: "Remote image \u201c{alt}\u201d from {host}",
+  skillDetailImageLoad: "Load image",
+  skillDetailImageLoadLabel: "Load image from {host}",
+  skillDetailImageUnavailable: "Image not shown",
+  skillDetailImageUnavailableNamed: "Image not shown: {alt}",
   skillDetailNotFoundTitle: "Skill not found",
   skillDetailNotFoundDescription:
     'The skill "{skill}" could not be found in your catalog.',
