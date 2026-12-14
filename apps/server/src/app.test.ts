@@ -220,6 +220,7 @@ describe("web assets", () => {
         "web/index.html":
           "<!doctype html><html><head><title>Harness Panel</title></head><body></body></html>",
         "web/assets/main.js": 'console.log("app");',
+        "web/favicon.svg": '<svg xmlns="http://www.w3.org/2000/svg"></svg>',
         "outside.txt": "Private fixture.",
         "web/link.txt": { symlink: "outside.txt" },
       },
@@ -247,6 +248,12 @@ describe("web assets", () => {
       expect(asset.status).toBe(200);
       expect(asset.headers.get("content-type")).toContain("javascript");
       expect(await asset.text()).toBe('console.log("app");');
+
+      const icon = await app.request("/favicon.svg", {
+        headers: { Host: host },
+      });
+      expect(icon.status).toBe(200);
+      expect(icon.headers.get("content-type")).toContain("image/svg+xml");
 
       for (const path of ["/api", "/api/", "/api/unknown"]) {
         expect(
